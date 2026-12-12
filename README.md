@@ -7,21 +7,41 @@ The Python extension was tested with CPython 3.12 on both platforms.
 
 ## Executable
 
-Install a Rust toolchain with Cargo and a C linker (`build-essential` on
-Ubuntu). Run these commands from the `molfi` repository root in a Linux shell, a WSL
-shell, or PowerShell.
+### Build once and run the executable
+
+To build from source, install a Rust toolchain with Cargo and a C linker
+(`build-essential` on Ubuntu). Build from the `molfi` repository root.
 
 ```sh
 cargo build --release --bin molfi
+```
+
+After building, run the executable directly to export FI. Replace
+`trajectory.xyz` with the path to your XYZ file.
+
+**Linux or WSL**
+
+```sh
+./target/release/molfi trajectory.xyz --max-degree 5 --output features-fi5.jsonl
+```
+
+**Windows PowerShell**
+
+```powershell
+.\target\release\molfi.exe trajectory.xyz --max-degree 5 --output features-fi5.jsonl
+```
+
+If you build in WSL and PowerShell from the same checkout, set a separate target
+folder in WSL with `export CARGO_TARGET_DIR="$PWD/target/wsl-linux"` before
+building. Then run `./target/wsl-linux/release/molfi` with the same arguments.
+
+### Run or test with Cargo
+
+```sh
 cargo run --release --bin molfi -- molecule.xyz --max-degree 7 --generate-only
 cargo run --release --bin molfi -- trajectory.xyz --max-degree 5 --output features-fi5.jsonl
 cargo test --release --workspace --all-targets
 ```
-
-The default release binary is `target/release/molfi` on Linux and
-`target/release/molfi.exe` on Windows. If you build in WSL and PowerShell
-from the same checkout, set a separate target directory in WSL with
-`export CARGO_TARGET_DIR="$PWD/target/wsl-linux"`.
 
 The input can be a single geometry or a concatenated XYZ trajectory of a
 system with at least two atoms. Each frame has an atom count, a comment line
