@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "molfi"
+dynamic = ["version"]
+description = "Fundamental invariants for molecular geometries"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.maturin]
+module-name = "molfi"
+bindings = "pyo3"
+features = ["python"]

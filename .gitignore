@@ -1,0 +1,17 @@
+# Cargo build output, including custom target directories under target/.
+target/
+
+# Python distributions and virtual environments.
+/dist/
+*.whl
+/.venv-linux/
+/.venv-windows/
+
+# Native binaries and debug symbols built or copied outside target/.
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+*.rlib
+*.pdb

@@ -1,0 +1,19 @@
+[package]
+name = "molfi"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# Keep the Windows debug symbols distinct from those of the molfi executable.
+name = "molfi_native"
+crate-type = ["rlib", "cdylib"]
+
+[workspace]
+members = ["fi-core"]
+
+[features]
+python = ["dep:pyo3"]
+
+[dependencies]
+fi-core = { path = "fi-core" }
+pyo3 = { version = "0.30.1", optional = true }
