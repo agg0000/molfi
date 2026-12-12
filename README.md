@@ -103,9 +103,10 @@ permutations from the atom count and zero-based atom permutations. Call
 `molfi` crate provides the XYZ parser and pair-distance evaluation helpers.
 
 The `squarefree-lex-v1` basis uses the product-space rank criterion of Hao
-et al. (2025), SI pp. S-10–S-11, with the pivot order inferred from the
-FIanalyzer examples. It tries repeated-variable orbit sums before square-free
-ones, in lexicographic order within each class, and selects nonpivot columns.
+et al. (2025, Supporting Information pp. S-10–S-11), with the pivot order
+inferred from the FIanalyzer examples. It tries repeated-variable orbit sums
+before square-free ones, in lexicographic order within each class, and selects
+nonpivot columns.
 The O₄ and CH₄ formula sets match through degree 5. Existing features and
 models generated with an older basis require re-export and retraining even
 when the feature count is unchanged.
@@ -128,3 +129,14 @@ JSONL on stdout. The Python Furan–DCNE benchmark uses degree-4 and degree-5
 exports. For full-group Furan–DCNE, the FI counts through degree 5 are
 `[9, 31, 134, 695, 3982]`. The fifth-degree orbit-label table alone takes about
 1.55 GiB for Furan–DCNE and 13.29 GiB for DMABN.
+
+## References
+
+- Hao, Y., Lu, X., Fu, B., and Zhang, D. H. **New Algorithms to Generate
+  Permutationally Invariant Polynomials and Fundamental Invariants for
+  Potential Energy Surface Fitting.** *J. Chem. Theory Comput.* **2025**,
+  *21* (3), 1046–1053. [DOI 10.1021/acs.jctc.4c01447](https://doi.org/10.1021/acs.jctc.4c01447)
+  links to the article. The free Supporting Information PDF is available in the
+  Supporting Information section of the [ACS article page](https://pubs.acs.org/doi/10.1021/acs.jctc.4c01447).
+- MolFI uses FIanalyzer’s O₄ and CH₄ formula tables as regression fixtures.
+  [FIanalyzer source repository on Gitee](https://gitee.com/hao-yiping/FIanalyzer)
